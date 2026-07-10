@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Global Base Typography & Font Smoothing Resets
+   ========================================================================== */
+:root {
+  /* Set body copy font to Plus Jakarta Sans for clean reading */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Typographic rendering enhancements */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   CSS Box-Model Reset & Margin/Padding Reset
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Body Layout & Smooth Transition System
+   ========================================================================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  /* Bind to system-wide theme tokens in App.css */
+  background-color: var(--bg);
+  color: var(--text-main);
+  /* Smooth theme cross-fade when dark/light mode is toggled */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom reset for anchor text indicators */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Reset buttons to inherit body font rules and pointer triggers */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Custom Modern Scrollbar - Chrome/Safari/Edge compatible
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
