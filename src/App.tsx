@@ -3,56 +3,99 @@ import {
   Sun,
   Moon,
   Check,
-  ChevronDown,
-  ChevronRight,
-  FileText,
-  Braces,
-  Files,
-  Search,
-  GitBranch,
-  Settings,
-  X,
   ArrowUpRight
 } from 'lucide-react'
 import './App.css'
-
-// Typings for our interactive file viewer explorer
-type CodeFile = 'README.md' | 'projects.json' | 'contact.json' | 'socials.json'
+import RestaurantTemplate from './RestaurantTemplate'
 
 function App() {
-  // Theme state: default matches VS Code dark preference
+  const [currentView, setCurrentView] = useState<'portfolio' | 'restaurant'>(() => {
+    return window.location.hash === '#/restaurant' ? 'restaurant' : 'portfolio';
+  });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#/restaurant') {
+        setCurrentView('restaurant');
+      } else {
+        setCurrentView('portfolio');
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateTo = (view: 'portfolio' | 'restaurant') => {
+    if (view === 'restaurant') {
+      window.location.hash = '#/restaurant';
+    } else {
+      window.location.hash = '';
+    }
+    setCurrentView(view);
+  };
+
+  // Theme state: default matches dark preference
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-  
-  // Toast notifications state: used for clipboard copy feedback
+
+  // Custom toast popup notification state variables
   const [toastVisible, setToastVisible] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
-  
+
   // Contact Form state: inputs binding
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  
-  // Submission request state: triggers button text changes and response banners
+  const [formData, setFormData] = useState({ name: '', email: '', businessName: '', message: 'I would like to request a quote.' })
+
+  // Submission request state
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
-  // VS Code Interactive workspace states
-  const [activeFile, setActiveFile] = useState<CodeFile>('README.md')
-  const [openTabs, setOpenTabs] = useState<CodeFile[]>([
-    'README.md',
-    'projects.json',
-    'contact.json',
-    'socials.json'
-  ])
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [activeActivityBarIcon, setActiveActivityBarIcon] = useState<'explorer' | 'search' | 'git' | 'settings'>('explorer')
+  // Rate limiting state: max 3 successful submissions per 24 hours
+  const [rateLimited, setRateLimited] = useState(false)
 
-  /**
-   * Submits the contact form data via AJAX to FormSubmit's serverless endpoint.
-   * Prevents standard HTML post redirect to achieve an inline SPA submission flow.
-   */
+  // Check rate limit on component mount
+  useEffect(() => {
+    try {
+      const submissionsStr = localStorage.getItem('tve_submissions')
+      if (submissionsStr) {
+        const timestamps: number[] = JSON.parse(submissionsStr)
+        const now = Date.now()
+        const oneDay = 24 * 60 * 60 * 1000
+        const activeTimestamps = timestamps.filter(t => (now - t) < oneDay)
+        if (activeTimestamps.length >= 3) {
+          setRateLimited(true)
+        }
+      }
+    } catch (e) {
+      // Ignore localStorage issues
+    }
+  }, [])
+
+  // Helper to record successful submission timestamp
+  const recordSubmission = () => {
+    try {
+      const submissionsStr = localStorage.getItem('tve_submissions')
+      const now = Date.now()
+      const timestamps: number[] = submissionsStr ? JSON.parse(submissionsStr) : []
+      timestamps.push(now)
+      localStorage.setItem('tve_submissions', JSON.stringify(timestamps))
+
+      const oneDay = 24 * 60 * 60 * 1000
+      const activeTimestamps = timestamps.filter(t => (now - t) < oneDay)
+      if (activeTimestamps.length >= 3) {
+        setRateLimited(true)
+      }
+    } catch (e) {
+      // Ignore localStorage issues
+    }
+  }
+
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (rateLimited) {
+      setFormState('error')
+      return
+    }
     setFormState('submitting')
     try {
-      const res = await fetch('https://formsubmit.co/ajax/tveinteractive@gmail.com', {
+      const res = await fetch('https://formsubmit.co/ajax/tony@tonyvevans.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -62,8 +105,8 @@ function App() {
       })
       if (res.ok) {
         setFormState('success')
-        // Flush fields upon successful receipt of user input
-        setFormData({ name: '', email: '', message: '' })
+        recordSubmission()
+        setFormData({ name: '', email: '', businessName: '', message: 'I would like to request a quote.' })
       } else {
         setFormState('error')
       }
@@ -77,28 +120,22 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
-  /**
-   * Toggles system display state between Light and Dark mode.
-   */
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
-  /**
-   * Copies email address string to operating system clipboard with user notifications.
-   */
   const copyEmailToClipboard = () => {
     const email = 'tony@tonyvevans.com'
     navigator.clipboard.writeText(email)
       .then(() => {
-        setToastMessage('Email address copied to clipboard!')
+        setToastMessage('Email address copied!')
         setToastVisible(true)
         setTimeout(() => {
           setToastVisible(false)
         }, 3000)
       })
       .catch(() => {
-        setToastMessage('Failed to copy. Feel free to mail tony@tonyvevans.com')
+        setToastMessage('Failed to copy. Mail tony@tonyvevans.com')
         setToastVisible(true)
         setTimeout(() => {
           setToastVisible(false)
@@ -106,483 +143,267 @@ function App() {
       })
   }
 
-  // Handle open tab triggers
-  const openFile = (file: CodeFile) => {
-    if (!openTabs.includes(file)) {
-      setOpenTabs((prev) => [...prev, file])
-    }
-    setActiveFile(file)
-  }
+  const skills = [
+    'Full Stack Web Development',
+    'SaaS Product Development & Architecture',
+    'Stripe Store & Billing Integrations',
+    'React & Vite',
+    'TypeScript',
+    'Node.js & Express',
+    'Firebase NoSQL',
+    'Database Security',
+    'RESTful API Design',
+    'UI/UX Engineering',
+    'Performance Optimization',
+    'Cloud Deployments & CI/CD'
+  ]
 
-  // Handle close tab triggers
-  const closeFile = (file: CodeFile, e: React.MouseEvent) => {
-    e.stopPropagation()
-    const updatedTabs = openTabs.filter((t) => t !== file)
-    setOpenTabs(updatedTabs)
-    
-    // Shift focus if closed tab was active
-    if (activeFile === file && updatedTabs.length > 0) {
-      setActiveFile(updatedTabs[updatedTabs.length - 1])
+  const services = [
+    {
+      title: 'Web Design & Development',
+      desc: 'Building custom websites and performant web applications with a focus on modern layouts, responsive UI, and Stripe billing integrations.'
+    },
+    {
+      title: 'Hosting & Upkeep',
+      desc: 'Deploying to secure cloud environments, configuring domain DNS/SSL, monitoring uptime, and providing regular upkeep and edits.'
+    },
+    {
+      title: 'Database & Server Administration',
+      desc: 'Designing SQL & NoSQL database architectures, configuring secure access rules, Linux VPS management, containerization, and custom automation scripts.'
     }
-  }
+  ]
 
-  // Active Explorer file list render details
-  const getFileIcon = (file: CodeFile) => {
-    return file.endsWith('.md') ? (
-      <FileText size={16} style={{ color: '#519aba' }} />
-    ) : (
-      <Braces size={16} style={{ color: '#cbd5e1' }} />
-    )
+  const projects = [
+    {
+      title: "L'Ambroisie",
+      desc: "Fine dining restaurant template.",
+      url: '#/restaurant'
+    },
+    {
+      title: 'BitLinky',
+      desc: 'Custom link-in-bio tool for content creators.',
+      url: 'https://bitlinky.me'
+    },
+    {
+      title: '86csv',
+      desc: 'CSV parser tool for restaurant operations.',
+      url: 'https://86csv.com'
+    },
+    {
+      title: 'OutTrade Online',
+      desc: 'Persistent virtual stock market video game.',
+      url: 'https://outtradeonline.com'
+    }
+  ]
+
+  if (currentView === 'restaurant') {
+    return <RestaurantTemplate onBack={() => navigateTo('portfolio')} />;
   }
 
   return (
-    <div className="vscode-window">
-      {/* VS Code Titlebar (Window Top Header) */}
-      <header className="vscode-titlebar">
-        <div className="titlebar-left">
-          <div className="window-controls">
-            <span className="window-control close" />
-            <span className="window-control minimize" />
-            <span className="window-control maximize" />
-          </div>
-          <span style={{ marginLeft: '0.5rem', fontWeight: 500 }}>File</span>
-          <span>Edit</span>
-          <span>Selection</span>
-          <span>View</span>
-          <span>Go</span>
-        </div>
-        <div className="titlebar-center">
-          tony-v-evans - Visual Studio Code - {activeFile}
-        </div>
-        <div className="titlebar-right">
-          <button 
-            onClick={toggleTheme} 
-            className="titlebar-btn"
-            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-            aria-label="Toggle Theme"
-          >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-          <span>1.91.0</span>
-        </div>
-      </header>
-
-      {/* VS Code Main Workspace Container */}
-      <div className="vscode-layout">
-        {/* Far-Left Activitybar */}
-        <aside className="vscode-activitybar" aria-label="Activity Bar">
-          <div className="activitybar-icons">
-            <div 
-              className={`activitybar-icon ${activeActivityBarIcon === 'explorer' && sidebarOpen ? 'active' : ''}`}
-              onClick={() => {
-                if (activeActivityBarIcon === 'explorer') {
-                  setSidebarOpen(!sidebarOpen)
-                } else {
-                  setActiveActivityBarIcon('explorer')
-                  setSidebarOpen(true)
-                }
-              }}
-              title="Explorer"
-            >
-              <Files size={24} />
-            </div>
-            <div 
-              className={`activitybar-icon ${activeActivityBarIcon === 'search' ? 'active' : ''}`}
-              onClick={() => {
-                setActiveActivityBarIcon('search')
-                setSidebarOpen(true)
-              }}
-              title="Search"
-            >
-              <Search size={24} />
-            </div>
-            <div 
-              className={`activitybar-icon ${activeActivityBarIcon === 'git' ? 'active' : ''}`}
-              onClick={() => {
-                setActiveActivityBarIcon('git')
-                setSidebarOpen(true)
-              }}
-              title="Source Control"
-            >
-              <GitBranch size={24} />
-            </div>
-          </div>
-          <div className="activitybar-bottom">
-            <div className="activitybar-icon" title="Settings">
-              <Settings size={24} />
-            </div>
-          </div>
-        </aside>
-
-        {/* Sidebar Panel (File Tree Listing) */}
-        {sidebarOpen && (
-          <aside className="vscode-sidebar" aria-label="Sidebar">
-            <div className="sidebar-title">Explorer</div>
-            
-            {activeActivityBarIcon === 'explorer' ? (
-              <div className="explorer-section">
-                <div className="explorer-header">
-                  <ChevronDown size={14} />
-                  <span>tony-v-evans</span>
-                </div>
-                <div className="explorer-files">
-                  {(['README.md', 'projects.json', 'contact.json', 'socials.json'] as CodeFile[]).map((file) => (
-                    <div 
-                      key={file} 
-                      className={`vscode-file-item ${activeFile === file ? 'active' : ''}`}
-                      onClick={() => openFile(file)}
-                    >
-                      {getFileIcon(file)}
-                      <span>{file}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : activeActivityBarIcon === 'search' ? (
-              <div style={{ padding: '1rem', color: 'var(--vscode-text-muted)' }}>
-                Search indexing offline. Feel free to navigate files using explorer.
-              </div>
-            ) : (
-              <div style={{ padding: '1rem', color: 'var(--vscode-text-muted)' }}>
-                Branch: master
-                <div style={{ marginTop: '0.5rem', fontSize: '0.75rem' }}>
-                  Changes: 0 staging commits pending.
-                </div>
-              </div>
-            )}
-          </aside>
-        )}
-
-        {/* Primary Editor workspace */}
-        <main className="vscode-editor-area" aria-label="Editor Workspace">
-          {/* Active Tab Managers */}
-          <div className="vscode-tabs">
-            {openTabs.map((tab) => (
-              <div 
-                key={tab} 
-                className={`vscode-tab ${activeFile === tab ? 'active' : ''}`}
-                onClick={() => setActiveFile(tab)}
-              >
-                {getFileIcon(tab)}
-                <span>{tab}</span>
-                <span 
-                  className="tab-close" 
-                  onClick={(e) => closeFile(tab, e)}
-                  title="Close Tab"
-                >
-                  <X size={10} />
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {openTabs.length > 0 ? (
-            <>
-              {/* File breadcrumb indicator bar */}
-              <div className="vscode-breadcrumbs">
-                <span>tony-v-evans</span>
-                <ChevronRight size={10} />
-                <span>src</span>
-                <ChevronRight size={10} />
-                <span>{activeFile}</span>
-              </div>
-
-              {/* Dynamic preview content viewer styled to look entirely like code */}
-              <div className="editor-code-pane">
-                
-                {activeFile === 'README.md' && (
-                  <>
-                    <div className="code-editor-line">
-                      <span className="line-number">1</span>
-                      <span className="line-content code-kw"># Tony V Evans</span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">2</span>
-                      <span className="line-content code-cmt">**Full Stack Engineer &amp; Technical Designer**</span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">3</span>
-                      <span className="line-content"></span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">4</span>
-                      <span className="line-content">
-                        I build modern websites and full-stack applications under my development
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">5</span>
-                      <span className="line-content">
-                        company, <a href="https://tveinteractive.com" target="_blank" rel="noopener noreferrer" className="code-link">TVE Interactive <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>. I specialize in engineering systems
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">6</span>
-                      <span className="line-content">
-                        using <span className="code-var">React</span>, <span className="code-var">Vite</span>, <span className="code-var">JavaScript / TypeScript</span>, <span className="code-var">Node.js</span>, and <span className="code-var">Firebase NoSQL</span>.
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">7</span>
-                      <span className="line-content"></span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">8</span>
-                      <span className="line-content">
-                        From custom tools for content creators to automated CSV parsing pipelines
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">9</span>
-                      <span className="line-content">
-                        for restaurant owners and persistent stock market simulators, my focus
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">10</span>
-                      <span className="line-content">
-                        is on engineering refined, high-performance, and reliable digital products.
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">11</span>
-                      <span className="line-content"></span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">12</span>
-                      <span className="line-content code-fn">## Focus</span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">13</span>
-                      <span className="line-content">- Web Development &amp; Software Design</span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">14</span>
-                      <span className="line-content">- CSV Operations Automation (86csv.com)</span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">15</span>
-                      <span className="line-content">- Live Gaming Simulation Architectures</span>
-                    </div>
-                  </>
-                )}
-
-                {activeFile === 'projects.json' && (
-                  <>
-                    <div className="code-editor-line"><span className="line-number">1</span><span className="line-content">[</span></div>
-                    <div className="code-editor-line"><span className="line-number">2</span><span className="line-content">  {"{"}</span></div>
-                    <div className="code-editor-line"><span className="line-number">3</span><span className="line-content">    <span className="code-var">"title"</span>: <span className="code-str">"BitLinky"</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">4</span><span className="line-content">    <span className="code-var">"desc"</span>: <span className="code-str">"Custom link-in-bio tool for content creators."</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">5</span><span className="line-content">    <span className="code-var">"url"</span>: <span className="code-str">"<a href="https://bitlinky.me" target="_blank" rel="noopener noreferrer" className="code-link">https://bitlinky.me <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span></span></div>
-                    <div className="code-editor-line"><span className="line-number">6</span><span className="line-content">  {"}"},</span></div>
-                    <div className="code-editor-line"><span className="line-number">7</span><span className="line-content">  {"{"}</span></div>
-                    <div className="code-editor-line"><span className="line-number">8</span><span className="line-content">    <span className="code-var">"title"</span>: <span className="code-str">"86csv"</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">9</span><span className="line-content">    <span className="code-var">"desc"</span>: <span className="code-str">"CSV parser tool for restaurant operations."</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">10</span><span className="line-content">    <span className="code-var">"url"</span>: <span className="code-str">"<a href="https://86csv.com" target="_blank" rel="noopener noreferrer" className="code-link">https://86csv.com <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span></span></div>
-                    <div className="code-editor-line"><span className="line-number">11</span><span className="line-content">  {"}"},</span></div>
-                    <div className="code-editor-line"><span className="line-number">12</span><span className="line-content">  {"{"}</span></div>
-                    <div className="code-editor-line"><span className="line-number">13</span><span className="line-content">    <span className="code-var">"title"</span>: <span className="code-str">"OutTrade Online"</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">14</span><span className="line-content">    <span className="code-var">"desc"</span>: <span className="code-str">"Persistent virtual stock market video game."</span>,</span></div>
-                    <div className="code-editor-line"><span className="line-number">15</span><span className="line-content">    <span className="code-var">"url"</span>: <span className="code-str">"<a href="https://outtradeonline.com" target="_blank" rel="noopener noreferrer" className="code-link">https://outtradeonline.com <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span></span></div>
-                    <div className="code-editor-line"><span className="line-number">16</span><span className="line-content">  {"}"}</span></div>
-                    <div className="code-editor-line"><span className="line-number">17</span><span className="line-content">]</span></div>
-                  </>
-                )}
-
-                {activeFile === 'contact.json' && (
-                  <form onSubmit={handleFormSubmit}>
-                    <div className="code-editor-line"><span className="line-number">1</span><span className="line-content">{"{"}</span></div>
-                    <div className="code-editor-line">
-                      <span className="line-number">2</span>
-                      <span className="line-content">
-                        <span className="code-var">"action"</span>: <span className="code-str">"https://formsubmit.co/ajax/tveinteractive@gmail.com"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">3</span>
-                      <span className="line-content">
-                        <span className="code-var">"payload"</span>: {"{"}
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">4</span>
-                      <span className="line-content">
-                        <span className="code-var">"name"</span>: <span className="code-str">"</span>
-                        <input
-                          type="text"
-                          required
-                          className="code-input"
-                          placeholder="Your Name"
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        />
-                        <span className="code-str">"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">5</span>
-                      <span className="line-content">
-                        <span className="code-var">"email"</span>: <span className="code-str">"</span>
-                        <input
-                          type="email"
-                          required
-                          className="code-input"
-                          placeholder="your.email@example.com"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        />
-                        <span className="code-str">"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">6</span>
-                      <span className="line-content">
-                        <span className="code-var">"message"</span>: <span className="code-str">"</span><textarea required className="code-textarea" placeholder="Write your message here..." value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} /><span className="code-str">"</span>
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">7</span>
-                      <span className="line-content">
-                        {"}"},
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">8</span>
-                      <span className="line-content">
-                        <span className="code-var">"submit"</span>: <span className="code-kw">{"("}</span>
-                        <button
-                          type="submit"
-                          disabled={formState === 'submitting'}
-                          className="titlebar-btn"
-                          style={{
-                            display: 'inline-flex',
-                            fontFamily: 'inherit',
-                            fontSize: '0.8rem',
-                            fontWeight: 700,
-                            padding: '1px 8px',
-                            color: 'var(--accent-color)',
-                            backgroundColor: 'var(--vscode-tab-inactive)',
-                            border: '1px solid var(--vscode-border)',
-                            borderRadius: '4px',
-                            cursor: 'pointer',
-                            verticalAlign: 'middle',
-                            margin: '0 4px'
-                          }}
-                        >
-                          {formState === 'submitting' ? 'Submitting...' : 'node send.js'}
-                        </button>
-                        <span className="code-kw">{")"}</span>
-                      </span>
-                    </div>
-                    <div className="code-editor-line"><span className="line-number">9</span><span className="line-content">{"}"}</span></div>
-                    
-                    <div className="code-editor-line"><span className="line-number">10</span><span className="line-content"></span></div>
-                    
-                    {formState === 'success' && (
-                      <div className="code-editor-line">
-                        <span className="line-number">11</span>
-                        <span className="line-content code-cmt">
-                          // Status 200: OK. Message delivered successfully.
-                        </span>
-                      </div>
-                    )}
-                    {formState === 'error' && (
-                      <div className="code-editor-line">
-                        <span className="line-number">11</span>
-                        <span className="line-content" style={{ color: '#ef4444' }}>
-                          // Error 500: Server Error. Delivery failed. Please try again.
-                        </span>
-                      </div>
-                    )}
-                  </form>
-                )}
-
-                {activeFile === 'socials.json' && (
-                  <>
-                    <div className="code-editor-line"><span className="line-number">1</span><span className="line-content">{"{"}</span></div>
-                    <div className="code-editor-line">
-                      <span className="line-number">2</span>
-                      <span className="line-content">
-                        <span className="code-var">"profiles"</span>: {"{"}
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">3</span>
-                      <span className="line-content">
-                        <span className="code-var">"github"</span>: <span className="code-str">"<a href="https://github.com/TVE-Interactive" target="_blank" rel="noopener noreferrer" className="code-link">@TVE-Interactive <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">4</span>
-                      <span className="line-content">
-                        <span className="code-var">"threads"</span>: <span className="code-str">"<a href="https://threads.net/@tonyvevans" target="_blank" rel="noopener noreferrer" className="code-link">@tonyvevans <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">5</span>
-                      <span className="line-content">
-                        <span className="code-var">"instagram"</span>: <span className="code-str">"<a href="https://instagram.com/tonyvevans" target="_blank" rel="noopener noreferrer" className="code-link">@tonyvevans <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span>,
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">6</span>
-                      <span className="line-content">
-                        <span className="code-var">"discord"</span>: <span className="code-str">"<a href="https://discord.gg/n8HDH5fmUJ" target="_blank" rel="noopener noreferrer" className="code-link">discord.gg/n8HDH5fmUJ <ArrowUpRight size={12} style={{ display: 'inline' }} /></a>"</span>
-                      </span>
-                    </div>
-                    <div className="code-editor-line">
-                      <span className="line-number">7</span>
-                      <span className="line-content">
-                        {"}"}
-                      </span>
-                    </div>
-                    <div className="code-editor-line"><span className="line-number">8</span><span className="line-content">{"}"}</span></div>
-                  </>
-                )}
-
-              </div>
-            </>
-          ) : (
-            <div style={{ 
-              flex: 1, 
-              display: 'flex', 
-              flexDirection: 'column',
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              color: 'var(--vscode-text-muted)',
-              fontSize: '0.95rem',
-              gap: '0.5rem'
-            }}>
-              <span>No tabs are currently open.</span>
-              <span style={{ fontSize: '0.8rem' }}>Select a file in the explorer tree on the left to inspect.</span>
-            </div>
-          )}
-        </main>
+    <div className="portfolio-container">
+      {/* Floating Settings/Theme controls */}
+      <div className="floating-controls">
+        <button
+          onClick={copyEmailToClipboard}
+          className="floating-btn"
+          title="Copy email to clipboard"
+        >
+          {toastVisible ? <Check size={12} style={{ color: 'var(--accent-cyan)' }} /> : null}
+          <span>{toastVisible ? 'Copied!' : 'tony@tonyvevans.com'}</span>
+        </button>
+        <button
+          onClick={toggleTheme}
+          className="floating-btn"
+          title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+        >
+          {theme === 'dark' ? <Sun size={12} /> : <Moon size={12} />}
+        </button>
       </div>
 
-      {/* Bottom Status Bar */}
-      <footer className="vscode-statusbar" aria-label="Status Bar">
-        <div className="statusbar-left">
-          <div className="statusbar-item" title="Git Branch">
-            <GitBranch size={12} />
-            <span>master*</span>
+      {/* Contact / Capture Section */}
+      <section className="contact-section-frame" aria-labelledby="contact-label">
+        <h2 id="contact-label" className="section-title">Get a Custom Design Quote</h2>
+        <form onSubmit={handleFormSubmit} className="contact-form">
+          <div className="form-group-row">
+            <div className="form-group">
+              <label htmlFor="form-name" className="form-label">Name</label>
+              <input
+                id="form-name"
+                type="text"
+                required
+                className="form-text-input"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="form-email" className="form-label">Email</label>
+              <input
+                id="form-email"
+                type="email"
+                required
+                className="form-text-input"
+                placeholder="your.email@example.com"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              />
+            </div>
           </div>
-          <div className="statusbar-item" onClick={copyEmailToClipboard} title="Click to copy email">
-            <Check size={12} />
-            <span>tony@tonyvevans.com</span>
+
+          <div className="form-group">
+            <label htmlFor="form-business" className="form-label">Business Name</label>
+            <input
+              id="form-business"
+              type="text"
+              className="form-text-input"
+              placeholder="Your Business Name (Optional)"
+              value={formData.businessName}
+              onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+            />
           </div>
+
+          <div className="form-group">
+            <label htmlFor="form-message" className="form-label">Message</label>
+            <textarea
+              id="form-message"
+              required
+              className="form-text-input"
+              rows={4}
+              style={{ minHeight: '100px', resize: 'vertical' }}
+              placeholder="Tell me a bit about what you need..."
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            />
+          </div>
+
+          <div className="submit-button-row">
+            <button
+              type="submit"
+              disabled={formState === 'submitting' || rateLimited}
+              className="primary-submit-btn"
+            >
+              <span>{rateLimited ? 'Send Limit Reached' : formState === 'submitting' ? 'Sending...' : 'Send Request'}</span>
+              <ArrowUpRight size={14} />
+            </button>
+          </div>
+
+          {formState === 'success' && (
+            <p className="status-message success" role="status">
+              Message sent successfully! I will follow up with you shortly.
+            </p>
+          )}
+          {formState === 'error' && !rateLimited && (
+            <p className="status-message error" role="alert">
+              Failed to send. Please try again.
+            </p>
+          )}
+          {rateLimited && (
+            <p className="status-message error" role="alert">
+              Submission limit exceeded (Max 3 submissions / 24h).
+            </p>
+          )}
+        </form>
+      </section>
+
+      {/* Header Profile Title */}
+      <header className="hero-section">
+        <h1 className="hero-title">Tony V Evans</h1>
+        <p className="hero-subtitle">Full Stack Engineer &amp; Technical Designer</p>
+      </header>
+
+      <section className="section-block" aria-label="About Me">
+        <h2 className="section-title">About Me</h2>
+        <div className="about-me-container">
+          <p className="bio-paragraph">
+            Results-driven Full Stack Engineer with a strong foundation in modern web technologies, building fast and reliable applications from the UI down to the database. Under <a href="https://tveinteractive.com" target="_blank" rel="noopener noreferrer" className="code-keyword" style={{ textDecoration: 'none' }}>TVE Interactive <ArrowUpRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }} /></a>, I design and engineer digital products using <span className="code-variable">React</span>, <span className="code-variable">Vite</span>, <span className="code-variable">TypeScript</span>, <span className="code-variable">Node.js</span>, and <span className="code-variable">Firebase</span>, with a focus on performance, security, and clean user experiences. I specialize in launching scalable <span className="code-keyword">SaaS applications</span> and implementing robust, secure <span className="code-keyword">Stripe storefront &amp; billing integrations</span>.
+          </p>
+          <img src="/me.png" alt="Tony V Evans" className="about-me-avatar" />
         </div>
-        <div className="statusbar-right">
-          <div className="statusbar-item">
-            <span>UTF-8</span>
-          </div>
-          <div className="statusbar-item">
-            <span>TypeScript JSX</span>
-          </div>
-          <div className="statusbar-item">
-            <span>Ln 1, Col 1</span>
-          </div>
+      </section>
+
+      {/* Core Skills Section */}
+      <section className="section-block" aria-label="Core Skills">
+        <h2 className="section-title">Core Skills</h2>
+        <div className="skills-list">
+          {skills.map((skill) => (
+            <div className="skill-row" key={skill}>
+              <span className="skill-bullet">*</span>
+              <span>{skill}</span>
+            </div>
+          ))}
         </div>
+      </section>
+
+      {/* Offered Services Section */}
+      <section className="section-block" aria-labelledby="services-label">
+        <h2 id="services-label" className="section-title">Services Offered</h2>
+        <div className="services-list">
+          {services.map((service) => (
+            <div key={service.title} className="service-item">
+              <h3 className="service-title">{service.title}</h3>
+              <p className="service-desc">{service.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Projects Section */}
+      <section className="section-block" aria-labelledby="projects-label">
+        <h2 id="projects-label" className="section-title">Featured Projects</h2>
+        <div className="projects-list">
+          {projects.map((project) => (
+            <div key={project.title} className="project-item">
+              <div className="project-header-row">
+                <a
+                  href={project.url}
+                  target={project.url.startsWith('#') ? '_self' : '_blank'}
+                  rel="noopener noreferrer"
+                  className="project-name-link"
+                >
+                  <span>{project.title}</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              </div>
+              <p className="project-desc">{project.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer Social profiles */}
+      <footer className="footer-area">
+        <h3 className="section-title" style={{ fontSize: '1.15rem' }}>Social Profiles</h3>
+        <div className="socials-list-row">
+          <a href="https://github.com/TVE-Interactive" target="_blank" rel="noopener noreferrer" className="social-badge-link" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+          </a>
+          <a href="https://threads.net/@tonyvevans" target="_blank" rel="noopener noreferrer" className="social-badge-link" title="Threads">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10c2.81 0 5.376-1.16 7.234-3.033L16.5 16.2c-1.1.8-2.6 1.3-4.5 1.3-3.6 0-6.5-2.9-6.5-6.5S8.4 4.5 12 4.5c3.2 0 5.8 2.3 6.4 5.3.3 1.5-.1 3-.9 4.2-.6.9-1.6 1.5-2.7 1.5-1.1 0-2-.8-2-2.1V9.5c0-.8-.7-1.5-1.5-1.5S9.8 8.7 9.8 9.5v3c0 .8.7 1.5 1.5 1.5.5 0 .9-.2 1.2-.6.5.9 1.5 1.6 2.8 1.6 1.8 0 3.4-1 4.2-2.7.9-1.7 1.2-3.8.8-5.8C19.2 6.1 16 4 12.3 4" />
+            </svg>
+          </a>
+          <a href="https://instagram.com/tonyvevans" target="_blank" rel="noopener noreferrer" className="social-badge-link" title="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
+          <a href="https://discord.gg/n8HDH5fmUJ" target="_blank" rel="noopener noreferrer" className="social-badge-link" title="Discord">
+            <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="currentColor" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+              <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.4-5c.87-.64,1.71-1.32,2.51-2a75.7,75.7,0,0,0,72.76,0c.8,0.71,1.64,1.39,2.51,2a68.43,68.43,0,0,1-10.4,5,77.7,77.7,0,0,0,6.63,10.85,105.73,105.73,0,0,0,31-18.83C129.07,48.49,122.9,25.66,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.88,46,53.88,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.12,46,96.12,53,91,65.69,84.69,65.69Z" />
+            </svg>
+          </a>
+        </div>
+        <p className="copyright-text-line">
+          &copy; {new Date().getFullYear()} Tony V Evans. All rights reserved.
+        </p>
       </footer>
 
       {/* Copy Toast notifications */}

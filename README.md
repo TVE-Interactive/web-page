@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# Tony V Evans | Modern Portfolio Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, modern, and high-performance developer resume landing page styled with a sleek dark slate & indigo palette. Built using React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+Live Demo: [tonyvevans.com](https://tonyvevans.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Visual Design & Aesthetics
+- **Modern Minimalist Layout**: A streamlined, single-document layout structured to present skills, services, and projects in clear vertical lists.
+- **Clean Typography**: Combines Google Fonts' **`Plus Jakarta Sans`** for body readability, **`Space Grotesk`** for headings, and **`Fira Code`** for technical indicators.
+- **Sleek Slate & Indigo Theme**:
+  - **Primary (Indigo)**: Highlights primary titles, links, and the submit button.
+  - **Secondary (Sky Blue)**: Active controls, hover states, and inputs focus.
+  - **Tertiary (Rose)**: Featured projects and bio highlights.
+  - **Quaternary (Emerald)**: Services Offered list and success states.
+- **Circular Profile Avatar**: Displays a circular profile image (`/me.png`) positioned to the right of the about biography on desktop, stacking centered on top of it on mobile.
+- **Proposal Quote Form**: Includes a clean design quote capture form at the top, bordered in a subtle dashed border frame, supporting business details and multiline message boxes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Clean Structured Content**:
+   - Structured vertical lists for biography details, focus skills, services offered, and featured projects.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. **Form Submission Rate Limiting**:
+   * Uses browser `localStorage` to track form submission timestamps.
+   * Restricts visitors to a maximum of **3 successful submissions within any 24-hour window** to prevent spam.
+   * Automatically disables the submit button (`Send Limit Reached`) if the rate limit is hit.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. **Inline SVG Social Icons**:
+   * Features clean, borderless inline SVG icons for **GitHub**, **Threads**, **Instagram**, and **Discord** in the footer that transition to sky blue when hovered.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4. **Floating Theme & Utility Controls**:
+   * Contains a floating utility block at the top-right corner to copy the custom domain email (`tony@tonyvevans.com`) or toggle between light and dark display modes.
 
+---
+
+## Technology Stack
+- **Framework**: React 18+ (Hooks, State)
+- **Tooling**: Vite (Bundler), TypeScript (strict compiler checks)
+- **Styling**: Vanilla CSS (CSS custom properties, flexbox layout, media queries)
+- **Icons**: Lucide React & Custom SVG
+- **Form Handling**: Serverless FormSubmit AJAX API
+
+---
+
+## Getting Started
+
+### Prerequisites
+Make sure you have Node.js installed on your system.
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/TVE-Interactive/web-page.git
+   cd web-page
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server locally:
+   ```bash
+   npm run dev
+   ```
+   Open the local host URL shown in your terminal (usually `http://localhost:5173`).
+
+### Building for Production
+To build an optimized distribution bundle for hosting:
+```bash
+npm run build
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+The output files will be built inside the `/dist` directory.
