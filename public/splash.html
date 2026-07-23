@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tony V Evans - Design, Hosting & Support</title>
+  <!-- Import identical Google Fonts used in the main portfolio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Fira+Code:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Styling variables aligned with your portfolio theme */
+    :root {
+      /* Dark side colors */
+      --dark-bg: #0b0f0c;
+      --dark-card: #131915;
+      --dark-text: #f0f5f1;
+      --dark-muted: #8a998f;
+      --dark-border: #202c24;
+      --dark-orange: #fb923c;
+      --dark-mint: #a7f3d0;
+      
+      /* Light side colors */
+      --light-bg: #f3f6f3;
+      --light-card: #ffffff;
+      --light-text: #1a231d;
+      --light-muted: #56635a;
+      --light-border: #d1dbd4;
+      --light-terracotta: #c2410c;
+      --light-forest: #223c2c;
+
+      /* Shared fonts */
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-header: 'Space Grotesk', sans-serif;
+      --font-logo: 'Cormorant Garamond', serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #060907;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--dark-text);
+      overflow: hidden;
+    }
+
+    /* Fixed dimensions for easy screenshot capturing */
+    .splash-container {
+      width: 1200px;
+      height: 675px;
+      display: flex;
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    /* Decorative Corner Crosshairs */
+    .crosshair {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(167, 243, 208, 0.15);
+      z-index: 10;
+    }
+    .ch-tl { top: 20px; left: 20px; }
+    .ch-tr { top: 20px; right: 20px; }
+    .ch-bl { bottom: 20px; left: 20px; }
+    .ch-br { bottom: 20px; right: 20px; }
+
+    /* ==========================================================================
+       LEFT SIDE: Dark theme design panel
+       ========================================================================== */
+    .panel-dark {
+      width: 50%;
+      background-color: var(--dark-bg);
+      /* Radial grid decoration */
+      background-image: 
+        radial-gradient(rgba(167, 243, 208, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 10% 20%, rgba(251, 146, 60, 0.03) 0%, transparent 40%);
+      background-size: 24px 24px, 100% 100%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--dark-border);
+      position: relative;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--dark-orange), var(--dark-mint));
+      opacity: 0.95;
+    }
+
+    .brand-name-text {
+      font-family: var(--font-logo);
+      font-size: 24px;
+      letter-spacing: 2px;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    .intro-block {
+      margin-top: -20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--dark-orange);
+      background-color: rgba(251, 146, 60, 0.1);
+      padding: 6px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      border: 1px solid rgba(251, 146, 60, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .headline {
+      font-family: var(--font-header);
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--dark-text);
+      text-transform: uppercase;
+    }
+
+    .headline span {
+      color: var(--dark-mint);
+    }
+
+    .services-grid {
+      margin-top: 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .service-bullet {
+      color: var(--dark-orange);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .service-text-container h4 {
+      font-family: var(--font-header);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--dark-text);
+      margin-bottom: 2px;
+    }
+
+    .service-text-container p {
+      font-size: 12.5px;
+      color: var(--dark-muted);
+      line-height: 1.5;
+    }
+
+    .footer-mark {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(167, 243, 208, 0.3);
+    }
+
+    /* ==========================================================================
+       RIGHT SIDE: Light theme mockup panel
+       ========================================================================== */
+    .panel-light {
+      width: 50%;
+      background-color: var(--light-bg);
+      background-image: 
+        radial-gradient(var(--light-border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Mockup Window Styling */
+    .mockup-window {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mockup-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mockup-hero {
+      padding-bottom: 5px;
+    }
+
+    .mockup-hero h3 {
+      font-family: var(--font-header);
+      font-size: 23px;
+      color: var(--light-forest);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .mockup-hero p {
+      font-size: 13px;
+      color: var(--light-muted);
+      line-height: 1.6;
+    }
+
+    /* Mockup Interactive Dashboard Panel */
+    .mockup-dashboard {
+      border: 1px solid var(--light-border);
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #fafbfa;
+    }
+
+    .dash-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e6ebe7;
+    }
+    .dash-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .dash-row:first-child {
+      padding-top: 0;
+    }
+
+    .dash-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--light-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dash-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light-forest);
+    }
+    .dash-value.accent {
+      color: var(--light-terracotta);
+    }
+
+    .mockup-btn {
+      background-color: var(--light-forest);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(34, 60, 44, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1200 x 675 Main Display Container -->
+  <div class="splash-container">
+    
+    <!-- Coordinate Crosshairs for design style -->
+    <div class="crosshair ch-tl">+</div>
+    <div class="crosshair ch-tr">+</div>
+    <div class="crosshair ch-bl">+</div>
+    <div class="crosshair ch-br">+</div>
+
+    <!-- LEFT PANEL: Dark Theme Advertising -->
+    <div class="panel-dark">
+      <div class="brand-header">
+        <div class="brand-logo-circle"></div>
+        <span class="brand-name-text">TONY V EVANS</span>
+      </div>
+
+      <div class="intro-block">
+        <div class="badge">Services Offered</div>
+        <h2 class="headline">Design.<br>Hosting.<br><span>Support.</span></h2>
+        
+        <div class="services-grid">
+          <div class="service-row">
+            <span class="service-bullet">◆</span>
+            <div class="service-text-container">
+              <h4>Custom Web Design</h4>
+              <p>Modern UI aesthetics, fluid layouts, and brand typography.</p>
+            </div>
+          </div>
+          <div class="service-row">
+            <span class="service-bullet">◆</span>
+            <div class="service-text-container">
+              <h4>Secure Hosting Setup</h4>
+              <p>Global CDN deployment, custom domains, and automated SSL lock.</p>
+            </div>
+          </div>
+          <div class="service-row">
+            <span class="service-bullet">◆</span>
+            <div class="service-text-container">
+              <h4>Direct Support Care</h4>
+              <p>One-on-one developer access for swift revisions and monitoring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-mark">TONYVEVANS.COM &nbsp;|&nbsp; TONY@TONYVEVANS.COM</div>
+    </div>
+
+    <!-- RIGHT PANEL: Light Theme Web App Mockup -->
+    <div class="panel-light">
+      <div class="mockup-window">
+        
+        <div class="mockup-body">
+          <div class="mockup-hero">
+            <h3>Crafting Digital Products</h3>
+            <p>We build secure payment checkpoints, interactive client consoles, and premium digital store experiences.</p>
+          </div>
+
+          <div class="mockup-dashboard">
+            <div class="dash-row">
+              <span class="dash-label">Page Load Speed</span>
+              <span class="dash-value accent">Excellent</span>
+            </div>
+            <div class="dash-row">
+              <span class="dash-label">SSL Lock Connection</span>
+              <span class="dash-value">Secured (TLS 1.3)</span>
+            </div>
+            <div class="dash-row">
+              <span class="dash-label">Uptime Monitoring</span>
+              <span class="dash-value">Active (100.0%)</span>
+            </div>
+          </div>
+
+          <div class="mockup-btn">Get Started &rarr;</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

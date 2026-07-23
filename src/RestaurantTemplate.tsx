@@ -276,7 +276,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
           boxSizing: 'border-box'
         }}>
           <div style={{ maxWidth: '480px' }}>
-            <span style={{
+            <span className="scroll-appear-text" style={{
               color: '#E2D4BD',
               fontSize: '10px',
               fontWeight: '600',
@@ -287,36 +287,39 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             }}>
               L'AMBROISIE • SAN FRANCISCO
             </span>
-            <h1 style={{
+            <h1 className="scroll-appear-text" style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: '68px',
               fontWeight: '300',
               lineHeight: '1.05',
               margin: '0 0 24px 0',
               letterSpacing: '1px',
-              color: '#FAF7F2'
+              color: '#FAF7F2',
+              transitionDelay: '100ms'
             }}>
               Forged by Fire
             </h1>
-            <p style={{
+            <p className="scroll-appear-text" style={{
               fontSize: '14px',
               lineHeight: '1.8',
               color: '#C8C4BE',
               margin: '0 0 40px 0',
               fontWeight: '400',
-              fontFamily: "'Space Grotesk', sans-serif"
+              fontFamily: "'Space Grotesk', sans-serif",
+              transitionDelay: '200ms'
             }}>
               Wood-fired culinary excellence in a rustic modern setting. Experience local, hand-harvested ingredients cooked over open-flame oak logs.
             </p>
 
             {/* Quick Details List */}
-            <div style={{
+            <div className="scroll-appear-text" style={{
               display: 'flex',
               flexDirection: 'column',
               gap: '20px',
               marginBottom: '48px',
               borderTop: '1px solid rgba(226, 212, 189, 0.15)',
-              paddingTop: '32px'
+              paddingTop: '32px',
+              transitionDelay: '300ms'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <Clock size={15} style={{ color: '#E2D4BD', flexShrink: 0 }} />
@@ -341,7 +344,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* CTAs */}
-            <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+            <div className="scroll-appear-text" style={{ display: 'flex', gap: '20px', alignItems: 'center', transitionDelay: '400ms' }}>
               <a href="https://resy.com" target="_blank" rel="noopener noreferrer" style={{
                 backgroundColor: '#E2D4BD',
                 color: '#0F0E0D',
@@ -387,7 +390,6 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
                 VIEW THE MENU
               </button>
             </div>
-
           </div>
         </div>
 
@@ -400,8 +402,9 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '60px'
-        }} className="hero-image-container">
+          padding: '60px',
+          transitionDelay: '300ms'
+        }} className="hero-image-container scroll-pop-box">
           <div style={{
             position: 'relative',
             width: '100%',
@@ -461,10 +464,10 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <span style={{ color: '#E2D4BD', fontSize: '10px', fontWeight: '600', letterSpacing: '4px', textTransform: 'uppercase' }}>
+            <span className="scroll-appear-text" style={{ color: '#E2D4BD', fontSize: '10px', fontWeight: '600', letterSpacing: '4px', textTransform: 'uppercase', display: 'block' }}>
               VISUAL JOURNAL
             </span>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '44px', fontWeight: '300', margin: '12px 0 0 0', color: '#FAF7F2', letterSpacing: '1px' }}>
+            <h2 className="scroll-appear-text" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '44px', fontWeight: '300', margin: '12px 0 0 0', color: '#FAF7F2', letterSpacing: '1px', transitionDelay: '100ms' }}>
               From the Open Hearth
             </h2>
             <div style={{ width: '40px', height: '1px', backgroundColor: '#E2D4BD', margin: '24px auto 0 auto' }} />
@@ -476,7 +479,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             gap: '30px'
           }}>
             {/* Gallery Item 1 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '0ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -502,7 +505,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* Gallery Item 2 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '100ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -528,7 +531,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* Gallery Item 3 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '200ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -554,7 +557,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* Gallery Item 4 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '300ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -580,7 +583,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* Gallery Item 5 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '400ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -606,7 +609,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
             </div>
 
             {/* Gallery Item 6 */}
-            <div style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px' }}>
+            <div className="scroll-pop-box" style={{ position: 'relative', overflow: 'hidden', height: '400px', border: '1px solid rgba(226, 212, 189, 0.1)', padding: '10px', transitionDelay: '500ms' }}>
               <div style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80')",
                 backgroundSize: 'cover',
@@ -648,7 +651,7 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
           alignItems: 'center'
         }} className="about-flex">
           {/* Chef Portrait (Double Framed) */}
-          <div style={{
+          <div className="scroll-pop-box" style={{
             flex: '1',
             position: 'relative',
             padding: '15px',
@@ -667,49 +670,53 @@ export default function RestaurantTemplate({ onBack }: RestaurantTemplateProps) 
 
           {/* Text Story */}
           <div style={{ flex: '1.2' }}>
-            <span style={{ color: '#E2D4BD', fontSize: '10px', fontWeight: '600', letterSpacing: '4px', textTransform: 'uppercase' }}>
+            <span className="scroll-appear-text" style={{ color: '#E2D4BD', fontSize: '10px', fontWeight: '600', letterSpacing: '4px', textTransform: 'uppercase', display: 'block' }}>
               OUR HERITAGE
             </span>
-            <h2 style={{
+            <h2 className="scroll-appear-text" style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: '44px',
               fontWeight: '300',
               margin: '16px 0 28px 0',
               color: '#FAF7F2',
               lineHeight: '1.15',
-              letterSpacing: '1px'
+              letterSpacing: '1px',
+              transitionDelay: '100ms'
             }}>
               Inspired by Earth,<br />Forged by Live Fire
             </h2>
-            <p style={{
+            <p className="scroll-appear-text" style={{
               fontSize: '14px',
               lineHeight: '1.8',
               color: '#C8C4BE',
               margin: '0 0 24px 0',
-              fontFamily: "'Space Grotesk', sans-serif"
+              fontFamily: "'Space Grotesk', sans-serif",
+              transitionDelay: '200ms'
             }}>
               L'Ambroisie was founded under a simple, foundational premise: fire is the oldest culinary tool, and it remains the most expressive. We cook entirely over open brick hearths fueled by local red oak and almond orchard timbers.
             </p>
-            <p style={{
+            <p className="scroll-appear-text" style={{
               fontSize: '14px',
               lineHeight: '1.8',
               color: '#C8C4BE',
               margin: '0 0 24px 0',
-              fontFamily: "'Space Grotesk', sans-serif"
+              fontFamily: "'Space Grotesk', sans-serif",
+              transitionDelay: '300ms'
             }}>
               Every vegetable, grain, and cut of meat is sourced within 100 miles. By working directly with Northern California’s most dedicated biodynamic farmers and coastal foragers, we bring honest, raw, and vibrant flavors to your plate.
             </p>
-            <p style={{
+            <p className="scroll-appear-text" style={{
               fontSize: '14px',
               lineHeight: '1.8',
               color: '#C8C4BE',
               margin: '0 0 40px 0',
-              fontFamily: "'Space Grotesk', sans-serif"
+              fontFamily: "'Space Grotesk', sans-serif",
+              transitionDelay: '400ms'
             }}>
               Before establishing L'Ambroisie in the heart of San Francisco, Chef Jean-Luc spent a decade refining his craft in open-fire hearth kitchens along the Basque coast. Our restaurant represents the culmination of that journey—a place where refined technique meets the primal, unpredictable beauty of cooking with live wood fire.
             </p>
             
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className="scroll-appear-text" style={{ display: 'flex', flexDirection: 'column', transitionDelay: '500ms' }}>
               <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '22px', fontWeight: '300', color: '#FAF7F2', letterSpacing: '1px' }}>
                 Jean-Luc D'Ambroise
               </span>

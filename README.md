@@ -8,7 +8,7 @@ Live Demo: [tonyvevans.com](https://tonyvevans.com)
 
 ## Visual Design & Aesthetics
 - **Modern Minimalist Layout**: A streamlined, single-document layout structured to present skills, services, and projects in clear vertical lists.
-- **Clean Typography**: Combines Google Fonts' **`Plus Jakarta Sans`** for body readability, **`Space Grotesk`** for headings, and **`Fira Code`** for technical indicators.
+- **Clean Typography**: Combines Google Fonts' **`Plus Jakarta Sans`** for body readability, **`Outfit`** for headings, and **`Fira Code`** for technical indicators.
 - **Sleek Slate & Indigo Theme**:
   - **Primary (Indigo)**: Highlights primary titles, links, and the submit button.
   - **Secondary (Sky Blue)**: Active controls, hover states, and inputs focus.
@@ -33,7 +33,7 @@ Live Demo: [tonyvevans.com](https://tonyvevans.com)
    * Features clean, borderless inline SVG icons for **GitHub**, **Threads**, **Instagram**, and **Discord** in the footer that transition to sky blue when hovered.
 
 4. **Floating Theme & Utility Controls**:
-   * Contains a floating utility block at the top-right corner to copy the custom domain email (`tony@tonyvevans.com`) or toggle between light and dark display modes.
+   * Contains a floating utility block at the top-right corner to copy the email address (`CONNECT WITH ME` button) or toggle between light and dark display modes.
 
 ---
 

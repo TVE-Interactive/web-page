@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 | Page Not Found</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Fira+Code:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-window: #0b0f0c;          /* Obsidian forest black */
+      --bg-card: #131915;            /* Deep moss charcoal */
+      --text-main: #f0f5f1;          /* Minty off-white text */
+      --text-muted: #8a998f;         /* Muted sage green text */
+      --border-color: #202c24;       /* Deep moss/sage border */
+      --accent-primary: #fb923c;      /* Soft Peach Orange (matches brand logo) */
+      --accent-secondary: #b5c4b1;    /* Soft Premium Sage Green */
+      
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-header: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--bg-window);
+      background-image: radial-gradient(var(--border-color) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .portfolio-container {
+      max-width: 600px;
+      width: 90%;
+      margin: 2rem auto;
+      padding: 4rem 3rem;
+      box-sizing: border-box;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background-color: var(--bg-card);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 40px 100px -25px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo-img {
+      width: 90px;
+      height: 90px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    }
+
+    .hero-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-header);
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 0 0 0.25rem 0;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin: 0;
+      letter-spacing: 0.15em;
+    }
+
+    .section-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .bio-paragraph {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .primary-submit-btn {
+      background: rgba(251, 146, 60, 0.1);
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .primary-submit-btn:hover {
+      background-color: var(--accent-primary);
+      color: var(--bg-window);
+      box-shadow: 0 0 20px rgba(251, 146, 60, 0.3);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-container {
+        padding: 3rem 1.5rem;
+        margin: 1rem;
+      }
+      
+      .hero-title {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="portfolio-container">
+    <img src="/logo.png" alt="Tony V Evans Logo" class="logo-img" />
+    
+    <header class="hero-section">
+      <h1 class="hero-title">404</h1>
+      <p class="hero-subtitle">PAGE NOT FOUND</p>
+    </header>
+
+    <section class="section-block">
+      <p class="bio-paragraph">
+        The resource you are looking for has been moved, deleted, or doesn't exist in our systems.
+      </p>
+    </section>
+
+    <div>
+      <a href="/" class="primary-submit-btn">
+        <span>Back to Home</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</body>
+
+</html>

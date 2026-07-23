@@ -1,0 +1,58 @@
+[
+  {
+    "id": "web-dev-corvallis-oregon",
+    "title": "Building Custom Web Apps in Corvallis, Oregon",
+    "excerpt": "How custom web design, fast React architecture, and secure backends help local Corvallis and Oregon businesses generate leads and stand out online.",
+    "date": "July 18, 2026",
+    "readTime": "4 min read",
+    "category": "Web Development",
+    "tags": ["Corvallis OR Web Developer", "Corvallis Web Design", "React", "Oregon Web Dev"],
+    "content": [
+      "As a custom web developer in Corvallis, Oregon, I build high-performance web applications and business sites for companies throughout Corvallis, Albany, and the Willamette Valley. Most clients who reach out are looking to upgrade from site builders or heavy CMS platforms that have become slow, difficult to update, or expensive to maintain.",
+      "## Why Custom Architecture Makes a Difference for Corvallis Businesses",
+      "When an application is built with a modern stack like React, TypeScript, and Firebase, you get full control over performance, search visibility, and customer conversion:",
+      "* **Fast Load Times**: Clean, optimized code loads quickly on mobile and desktop devices, helping your site rank higher for Corvallis web design search queries.",
+      "* **Security and Data Protection**: Without public admin logins or vulnerable CMS plugins, customer data and intake forms stay secure.",
+      "* **Tailored Workflows**: Custom software built for your business operations, including client portals, booking forms, and interactive showcases.",
+      "## Local Web Development Services in Oregon",
+      "Working directly with a local Corvallis web developer means fast communication, direct design iterations, and code built specifically to convert local traffic into leads. If you're evaluating your current site's performance, request a free website audit to see where your site can improve."
+    ]
+  },
+  {
+    "id": "why-website-speed-matters",
+    "title": "Practical Web Performance and Clean UI for Business Websites",
+    "excerpt": "How fast mobile load times, clear typography, and minimal visual noise improve search rankings and convert visitors into clients.",
+    "date": "June 30, 2026",
+    "readTime": "3 min read",
+    "category": "UI/UX Design",
+    "tags": ["Corvallis Web Design", "Mobile Optimization", "Local SEO Oregon", "Website Audit"],
+    "content": [
+      "When a website takes several seconds to load or buries contact forms under visual clutter, prospective clients leave. Effective Corvallis web design respects the user's time and makes it easy to get in touch.",
+      "## Key Elements of High-Converting Web Design",
+      "I focus on three practical principles when building client sites across Oregon:",
+      "1. **Clear Visual Hierarchy**: Structuring headings, services, and call-to-action buttons so visitors instantly find what they need.",
+      "2. **Mobile Speed Optimization**: Optimizing images, serving minimal font weights, and keeping JavaScript bundles small for fast mobile rendering.",
+      "3. **Responsive Layouts**: Testing design across phone, tablet, and desktop viewports so every visitor gets a smooth experience.",
+      "## Local SEO Benefits of Fast Load Times",
+      "Search engines like Google reward fast-loading local business websites with better search positioning in Corvallis and regional search results. If you want to evaluate your site's current loading speed and layout, request a free website audit to get actionable recommendations."
+    ]
+  },
+  {
+    "id": "secure-database-and-cloud-tech",
+    "title": "Security and Architecture Essentials for Business Software",
+    "excerpt": "A straightforward look at how I handle database permissions, data validation, and cloud hosting for client projects in Oregon.",
+    "date": "May 22, 2026",
+    "readTime": "5 min read",
+    "category": "Software Architecture",
+    "tags": ["Secure Web Development", "Cloud Architecture", "Corvallis Developer", "Node.js"],
+    "content": [
+      "Security and data integrity start with deliberate architectural decisions early in development. Here is how I structure custom web applications and business portals to protect client data and keep infrastructure reliable.",
+      "## Core Security Practices for Business Web Apps",
+      "* **Encrypted Traffic**: Enforcing HTTPS and modern TLS encryption standards across all pages.",
+      "* **Strict Database Access Rules**: Configuring serverless backend security rules so client records and internal data stay protected.",
+      "* **Protected Contact Endpoints**: Implementing rate limiting and input validation to keep contact forms and free website audit requests clean of spam.",
+      "## Reliable Hosting and Ongoing Support",
+      "Deploying web applications on global content delivery networks ensures high availability and fast response times for businesses in Corvallis, Oregon and beyond, with zero server maintenance overhead."
+    ]
+  }
+]
